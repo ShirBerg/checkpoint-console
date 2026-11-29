@@ -1,0 +1,54 @@
+.panel {
+    max-width: 400px;
+    margin: 2rem auto;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 1.5rem;
+}
+
+.title {
+    margin-top: 0;
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.input {
+    padding: 0.65rem 0.8rem;
+    border-radius: 7px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-subtle);
+    color: var(--text-main);
+    font-size: 0.95rem;
+}
+
+.submitBtn {
+    padding: 0.7rem 1rem;
+    border: none;
+    border-radius: 7px;
+    background-color: var(--accent);
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.submitBtn:hover:not(:disabled) {
+    background-color: var(--accent-hover);
+}
+
+.submitBtn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.error {
+    margin: 0;
+    color: var(--danger);
+    font-size: 0.9rem;
+}
