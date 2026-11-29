@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { fetchMessages, sendMessage } from "../../services/api";
 import { useApp } from "../../context/AppContext";
 import styles from './CommsPanel.module.css'
@@ -7,10 +7,10 @@ import styles from './CommsPanel.module.css'
 export default function CommsPanel() {
     const { token } = useApp();
     const [messages, setMessages] = useState([]);
-    const [text, setText] = useState("");
     const [loading, setLoading] = useState(true);
     const [sending, setSending] = useState(false);
     const [error, setError] = useState("");
+    const inputRef = useRef(null)
 
     useEffect(() => {
         if (!token) return;
@@ -33,14 +33,15 @@ export default function CommsPanel() {
 
     const handleSend = async (e) => {
         e.preventDefault();
-        if (!text.trim()) return;
+        const trimmedText = inputRef.current?.value.trim();
+        if (!trimmedText) return;
 
         setSending(true);
         setError("");
         try {
-            const created = await sendMessage(token, text.trim());
+            const created = await sendMessage(token, trimmedText);
             setMessages((prev) => [created, ...prev]);
-            setText("");
+            inputRef.current.value = "";
         } catch (err) {
             setError(err.message);
         } finally {
@@ -52,12 +53,11 @@ export default function CommsPanel() {
         <section className={styles.panel}>
             <h2 className={styles.title}>הודעות קשר</h2>
 
-            <form onSubmit={handleSend} className={styles.form}> 
+            <form onSubmit={handleSend} className={styles.form}>
                 <input className={styles.input}
                     type="text"
                     placeholder="כתוב הודעה חדשה..."
-                    value={text}
-                    onChange={(e) => setText(e.target.value)}
+                    ref={inputRef}
                     disabled={sending}
                 />
                 <button type="submit" disabled={sending} className={styles.sendBtn}>

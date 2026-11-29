@@ -37,3 +37,24 @@
     margin: 0;
     color: var(--danger);
 }
+
+.refreshBtn {
+    margin-top: 0.9rem;
+    padding: 0.55rem 0.95rem;
+    border: 1px solid var(--border-color);
+    border-radius: 7px;
+    background-color: var(--bg-subtle);
+    color: var(--text-main);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.refreshBtn:hover:not(:disabled) {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.refreshBtn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
