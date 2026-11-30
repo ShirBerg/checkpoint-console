@@ -75,3 +75,39 @@
     color: var(--danger);
     font-size: 0.9rem;
 }
+
+.filterBar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.filterInput {
+    flex: 1;
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border-color, #cbd5e1);
+    background-color: var(--input-bg, #ffffff);
+    color: var(--text-color, #0f172a);
+    font-size: 0.95rem;
+}
+
+.filterInput:focus {
+    outline: none;
+    border-color: var(--accent-color, #2563eb);
+}
+
+.clearButton {
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--border-color, #cbd5e1);
+    background-color: var(--surface-alt, #f1f5f9);
+    color: var(--text-color, #0f172a);
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.clearButton:hover {
+    opacity: 0.9;
+}

@@ -3,11 +3,10 @@ import styles from './TopBar.module.css'
 
 
 export default function TopBar() {
-    const { operator, theme, toggleTheme, setOperator, setToken } = useApp();
+    const { operator, theme, toggleTheme, logout } = useApp();
 
     const handleLogout = () => {
-        setToken("");
-        setOperator(null);
+        logout();
     };
 
     return (

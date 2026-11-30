@@ -12,6 +12,12 @@ export default function CommsPanel() {
     const [error, setError] = useState("");
     const inputRef = useRef(null)
 
+    const [filterText, setFilterText] = useState("");
+
+    const visibleMessages = messages.filter((msg) =>
+        msg.text.toLowerCase().includes(filterText.trim().toLowerCase())
+    );
+
     useEffect(() => {
         if (!token) return;
 
@@ -68,14 +74,42 @@ export default function CommsPanel() {
             {error && <p className={styles.error}>{error}</p>}
             {loading && <p>טוען הודעות...</p>}
 
-            <ul className={styles.list}>
-                {messages.map((msg) => (
-                    <li key={msg.id} className={styles.item}>
-                        <strong>{msg.sender}</strong>: {msg.text}
-                        <span className={styles.time}>{new Date(msg.createdAt).toLocaleTimeString("he-IL")}</span>
-                    </li>
-                ))}
-            </ul>
+            <div className={styles.filterBar}>
+                <input
+                    type="text"
+                    value={filterText}
+                    onChange={(e) => setFilterText(e.target.value)}
+                    placeholder="סינון הודעות..."
+                    className={styles.filterInput}
+                />
+
+                {filterText && (
+                    <button
+                        type="button"
+                        onClick={() => setFilterText("")}
+                        className={styles.clearButton}
+                        aria-label="נקה סינון"
+                    >
+                        נקה
+                    </button>
+                )}
+            </div>            
+            {visibleMessages.length === 0 ? (
+                <p>
+                    {filterText.trim()
+                        ? "לא נמצאו הודעות התואמות לסינון."
+                        : "אין הודעות להצגה."}
+                </p>
+            ) : (
+                <ul className={styles.list}>
+                    {visibleMessages.map((msg) => (
+                        <li key={msg.id} className={styles.item}>
+                            <strong>{msg.sender}:</strong> {msg.text}
+                            <span className={styles.time}>{new Date(msg.createdAt).toLocaleTimeString("he-IL")}</span>
+                        </li>
+                    ))}
+                </ul>
+            )}
         </section>
     );
 }
